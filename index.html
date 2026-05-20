@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Security & Bioscience Calculus Sandbox</title>
+    <!-- Tailwind CSS for sleek presentation styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js for high-fidelity interactive visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .latex-font { font-family: 'Times New Roman', Times, serif; font-style: italic; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden border border-slate-100">
+        
+        <!-- Header Banner -->
+        <div class="bg-emerald-800 text-white p-6 md:p-8">
+            <span class="bg-emerald-600 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                SFM: Food Security & Agricultural Bioscience
+            </span>
+            <h1 class="text-2xl md:text-4xl font-extrabold mt-2 tracking-tight">
+                Modeling Oil Palm FFB Yield Metrics via First Derivatives
+            </h1>
+            <p class="text-emerald-100 mt-2 text-sm md:text-base max-w-3xl">
+                An interactive optimization sandbox mapping plantation lifecycle mechanics to maximize land-use efficiency and national food security parameters in Malaysia.
+            </p>
+        </div>
+
+        <!-- Dashboard Layout -->
+        <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Panel: Context & Formulas -->
+            <div class="lg:col-span-1 space-y-6">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">The Bioscience Scenario</h2>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        In oil palm agronomy (<span class="italic">Elaeis guineensis</span>), optimizing the replanting cycle is vital for sustainable food supply architecture. Fresh Fruit Bunch (FFB) output follows a nonlinear trajectory. By analyzing the <strong>first derivative f'(x)</strong>, agricultural managers pinpoint exactly when yield acceleration slows down, marking the economic transition from growth to stabilization.
+                    </p>
+                </div>
+
+                <!-- Mathematical Formulas Box -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Mathematical Framework</h3>
+                    
+                    <!-- Yield Function -->
+                    <div>
+                        <span class="block text-xs font-medium text-slate-500">Yield Function f(t):</span>
+                        <div class="text-sm bg-white p-2 rounded border border-slate-100 mt-1 shadow-sm font-mono text-center">
+                            f(t) = L / (1 + e<sup>-k(t - t₀)</sup>)
+                        </div>
+                    </div>
+
+                    <!-- Derivative Function -->
+                    <div>
+                        <span class="block text-xs font-medium text-slate-500">First Derivative f'(t) [Rate of Change]:</span>
+                        <div class="text-sm bg-white p-2 rounded border border-slate-100 mt-1 shadow-sm font-mono text-center text-emerald-700 font-bold">
+                            f'(t) = (L · k · e<sup>-k(t - t₀)</sup>) / (1 + e<sup>-k(t - t₀)</sup>)<sup>2</sup>
+                        </div>
+                    </div>
+
+                    <!-- Constants Legend -->
+                    <div class="text-xs text-slate-500 pt-1 space-y-1">
+                        <p class="font-semibold">Model Parameter Parameters:</p>
+                        <p>• <span class="latex-font">L</span> = 28.00 tonnes/ha (Asymptotic Capacity)</p>
+                        <p>• <span class="latex-font">k</span> = 0.45 (Growth Scaling Coefficient)</p>
+                        <p>• <span class="latex-font">t₀</span> = 6.00 years (Inflection Point)</p>
+                    </div>
+                </div>
+
+                <!-- Benchmark References -->
+                <div class="text-xs text-slate-400 bg-emerald-50/50 p-3 rounded-lg border border-emerald-100">
+                    <span class="font-bold text-emerald-800 uppercase block mb-1">Empirical Reference baselines</span>
+                    Yield curves calibrated against historical regional data trends from the <strong>Malaysian Palm Oil Board (MPOB)</strong> and peer-reviewed studies published via <em>Science Publications (Nonlinear Growth Models for Oil Palm Yield)</em>.
+                </div>
+            </div>
+
+            <!-- Right Panel: Visual Display Graph & Dynamic Card -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Interactive Alert Bar -->
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded shadow-sm text-sm text-blue-800">
+                    💡 <strong>Interactive Sandbox:</strong> Hover or click anywhere inside the graph canvas area to dynamically run calculations on the crop's precise growth velocity at that year.
+                </div>
+
+                <!-- Chart Container -->
+                <div class="relative bg-white border border-slate-200 rounded-xl p-4 shadow-sm h-80 md:h-[400px]">
+                    <canvas id="yieldChart"></canvas>
+                </div>
+
+                <!-- Dynamic Calculus Computation Card -->
+                <div id="inspectorCard" class="bg-gradient-to-r from-slate-800 to-slate-900 text-white rounded-xl p-6 shadow-md transition-all duration-300 transform">
+                    <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-3">
+                        <h3 class="font-bold text-lg tracking-wide text-emerald-400">Calculus Inspector Panel</h3>
+                        <span id="selectedAge" class="bg-slate-700 text-xs font-mono px-3 py-1 rounded-full text-white">Age: 6.0 Years</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Output Math values -->
+                        <div class="space-y-2">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Current Cumulative Production Volume f(t)</span>
+                                <span id="valFx" class="text-2xl font-black font-mono text-white">14.00 <span class="text-sm font-normal text-slate-300">tonnes/ha/yr</span></span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">Instantaneous Growth Momentum f'(t)</span>
+                                <span id="valDFx" class="text-2xl font-black font-mono text-emerald-400">3.15 <span class="text-sm font-normal text-slate-300">tonnes/ha/yr²</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Layman Translation Box -->
+                        <div class="bg-slate-700/50 p-4 rounded-lg border border-slate-700 flex flex-col justify-center">
+                            <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider block mb-1">Bioscience Interpretation</span>
+                            <p id="laymanText" class="text-sm text-slate-200 leading-relaxed">
+                                At year 6.0, the crop hits its peak structural growth velocity. FFB output is climbing rapidly, gaining an extra 3.15 tonnes per hectare over this year alone.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer Footer -->
+        <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-center text-xs text-slate-500">
+            Designed for Malaysian Higher Education Syllabi Integration • Powered by Tailwind CSS & Chart.js
+        </div>
+    </div>
+
+    <!-- Application Script Execution Layer -->
+    <script>
+        // Model constants definition
+        const L = 28.0;   // Asymptotic ceiling yield 
+        const k = 0.45;   // Growth steepness factor
+        const t0 = 6.0;   // Midpoint inflection target year
+
+        // Generate full baseline mathematical dataset across typical 25-year lifecycle window
+        const labels = [];
+        const fxData = [];
+        const dfxData = [];
+
+        for (let t = 2; t <= 25; t += 0.5) {
+            labels.push(t.toFixed(1));
+            
+            // Core Logistic Calculation f(t)
+            const exponent = -k * (t - t0);
+            const fx = L / (1 + Math.exp(exponent));
+            fxData.push(fx);
+
+            // Analytical First Derivative Calculation f'(t)
+            const dfx = (L * k * Math.exp(exponent)) / Math.pow(1 + Math.exp(exponent), 2);
+            dfxData.push(dfx);
+        }
+
+        // Initialize Chart.js configuration
+        const ctx = document.getElementById('yieldChart').getContext('2d');
+        const yieldChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "Cumulative FFB Yield f(t) [tonnes/ha/year]",
+                        data: fxData,
+                        borderColor: '#065f46', // Emerald 800
+                        borderWidth: 3,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                        yAxisID: 'y',
+                        tension: 0.2
+                    },
+                    {
+                        label: "Production Growth Momentum f'(t) [tonnes/ha/year²]",
+                        data: dfxData,
+                        borderColor: '#34d399', // Emerald 400
+                        borderWidth: 2,
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                        yAxisID: 'y1',
+                        tension: 0.2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 20, font: { size: 11 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label.split(' [')[0] || '';
+                                if (label) label += ': ';
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y.toFixed(2);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Plantation Age Timeline (Years)', font: { weight: 'bold' } },
+                        grid: { display: false }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'f(t): Yield Output (tonnes/ha/yr)', font: { weight: 'bold' } },
+                        min: 0,
+                        max: 30
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: "f'(t): Rate of Change (tonnes/ha/yr²)", font: { weight: 'bold' } },
+                        min: 0,
+                        max: 4,
+                        grid: { drawOnChartArea: false } // Avoid cluttering internal lines
+                    }
+                },
+                onClick: (e) => {
+                    // Capture programmatic coordinate index map from chart clicks
+                    const points = yieldChart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
+                    if (points.length > 0) {
+                        const targetIdx = points[0].index;
+                        updateCalculusInspector(targetIdx);
+                    }
+                }
+            }
+        });
+
+        // Dynamic update function rendering layout calculations & agricultural contexts
+        function updateCalculusInspector(index) {
+            const currentAge = parseFloat(labels[index]);
+            const fxVal = fxData[index];
+            const dfxVal = dfxData[index];
+
+            // Map variables directly to layout text elements
+            document.getElementById('selectedAge').innerText = `Age: ${currentAge.toFixed(1)} Years`;
+            document.getElementById('valFx').innerHTML = `${fxVal.toFixed(2)} <span class="text-sm font-normal text-slate-300">tonnes/ha/yr</span>`;
+            document.getElementById('valDFx').innerHTML = `${dfxVal.toFixed(2)} <span class="text-sm font-normal text-slate-300">tonnes/ha/yr²</span>`;
+
+            // Evaluate biological lifecycle staging to generate contextual layman interpretations
+            let interpretation = "";
+            if (currentAge < 5) {
+                interpretation = `At year ${currentAge.toFixed(1)}, this young crop block is rapidly establishing its structural root systems and canopy infrastructure. The first derivative is positive and growing, meaning your crop production acceleration is surging upward every single month.`;
+            } else if (currentAge >= 5 && currentAge <= 7) {
+                interpretation = `At year ${currentAge.toFixed(1)}, the crop is shifting through its peak mathematical inflection boundary zone (~6.0 years). Here, production volume reaches maximum velocity. The derivative is at its highest point. Moving forward, while yields still grow, the speed of growth will begin to level out.`;
+            } else if (currentAge > 7 && currentAge <= 14) {
+                interpretation = `At year ${currentAge.toFixed(1)}, the palm block enters high-yielding maturity plateau phase. Yields are historically high (${fxVal.toFixed(2)} tonnes), but the derivative f'(t) drops closer to zero. This means output changes very little from year to year; the field has settled into a highly stable, consistent baseline.`;
+            } else {
+                interpretation = `At year ${currentAge.toFixed(1)}, this constitutes a geriatric/tall crop zone. The derivative decreases to a flat or near-zero value. While total volumetric yield output is still substantial, the growth velocity has completely flattened out, signaling a prime phase for structural replanting planning.`;
+            }
+
+            document.getElementById('laymanText').innerText = interpretation;
+
+            // Trigger minor pulse indicator animation on updating visual card contents
+            const card = document.getElementById('inspectorCard');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-[1.01]');
+            setTimeout(() => {
+                card.classList.remove('scale-[1.01]');
+                card.classList.add('scale-100');
+            }, 150);
+        }
+    </script>
+</body>
+</html>
